@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: worksphere-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: static
+    name: worksphere-client
+    plan: free
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: worksphere-api
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

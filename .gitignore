@@ -1,0 +1,17 @@
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/coverage/
+
+# Ignore the empty nested repository; the backend source is in server/
+server/WorkSphere/
+
+# Logs and local editor files
+*.log
+.DS_Store
+.idea/
