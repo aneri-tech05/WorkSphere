@@ -15,7 +15,6 @@ services:
   - type: web
     runtime: static
     name: worksphere-client
-    plan: free
     rootDir: client
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
