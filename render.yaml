@@ -12,7 +12,8 @@ services:
       - key: JWT_SECRET
         generateValue: true
 
-  - type: static
+  - type: web
+    runtime: static
     name: worksphere-client
     plan: free
     rootDir: client
