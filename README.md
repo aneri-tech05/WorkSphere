@@ -114,7 +114,18 @@ Add portfolio screenshots under `docs/screenshots/`, for example:
 
 ## Deployment
 
-An optional [`render.yaml`](render.yaml) blueprint describes a Render Node web service and static frontend. Connect the repository to Render and provide the Neon `DATABASE_URL`; the blueprint generates a JWT secret and wires the deployed API host into the Vite build.
+### Render
+
+The optional [`render.yaml`](render.yaml) blueprint describes a Render Node web service and static frontend. Connect the repository to Render and provide the Neon `DATABASE_URL`; the blueprint generates a JWT secret and wires the deployed API host into the Vite build.
+
+### Vercel
+
+Deploy this monorepo as **two Vercel projects**; Vercel's `vercel.json` does not support defining multiple services in a `services` object.
+
+1. Import the GitHub repository as a Vercel project with **Root Directory** set to `server`. Vercel detects the Express app in `server.js`; set `DATABASE_URL` to the Neon connection string and set `JWT_SECRET` to a long, private random value in the project's Environment Variables.
+2. Import the same repository as a second Vercel project with **Root Directory** set to `client`, framework **Vite**, build command `npm ci && npm run build`, and output directory `dist`.
+3. Set `VITE_API_URL` in the frontend project's Environment Variables to the deployed backend origin (for example, `https://worksphere-api.vercel.app`, without `/api`). Vite reads this value at build time, and the frontend app adds `/api` automatically. Redeploy the frontend after changing it.
+4. The [`client/vercel.json`](client/vercel.json) rewrite supports direct navigation to React Router pages. The backend must use the same Neon database where the project schema and billing migration have been applied.
 
 Free-tier limits, sleeping behavior, database quotas, and pricing can change. Review the current provider plans before deployment and use a paid plan if the project needs reliable availability.
 
